@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Row</h1>
+        <p id="sceneLabel">Night-market spot the difference</p>
+      </div>
+    </div>
+    <div id="remaining" class="remaining" role="status" aria-live="polite">
+      <span id="remainingCount">7</span>
+      <span class="remaining-word">LEFT<br>TO FIND</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>Found</label><strong id="foundStat">0 / 7</strong></div>
+      <div class="stat"><label>Score</label><strong id="scoreStat">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streakStat">—</strong></div>
+      <div class="stat timer-stat">
+        <label>Time <span id="timeStat">2:30</span></label>
+        <div class="timer-track"><div id="timerBar"></div></div>
+      </div>
+    </div>
+    <nav class="tools" aria-label="Game tools">
+      <button id="hintBtn" type="button">Hint <span id="hintPips" aria-label="hints left"></span></button>
+      <button id="restartBtn" type="button">Restart</button>
+      <button id="menuBtn" type="button">Stalls</button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+    </nav>
+  </header>
+
+  <section id="stageWrap">
+    <canvas id="stage" width="1260" height="600" tabindex="0"
+      aria-label="Two near-identical night market pictures. Click a difference in either picture, or move the ring with the arrow keys and press Enter."></canvas>
+
+    <div id="menu" class="overlay">
+      <div class="panel menu-panel">
+        <p class="eyebrow">Six stalls · one sneaky twin</p>
+        <h2>Every stall was painted twice.<br>One copy is lying.</h2>
+        <p class="lede">Click each difference in either picture before the market
+          clock runs out. A wrong click costs five seconds. Three hint lanterns
+          hang over every stall — spend them wisely.</p>
+        <div id="sceneCards" class="scene-cards"></div>
+        <p class="keys">Mouse click · Arrow keys + Enter to mark · H hint · R restart · M sound · Esc stalls</p>
+      </div>
+    </div>
+
+    <div id="result" class="overlay hidden">
+      <div class="panel result-panel">
+        <p class="eyebrow" id="resultEyebrow">Stall cleared</p>
+        <h2 id="resultTitle">Every lie found.</h2>
+        <div id="resultStars" class="stars" aria-label="stars earned"></div>
+        <p id="resultLine" class="lede"></p>
+        <div class="result-actions">
+          <button id="nextBtn" type="button" class="primary">Next stall</button>
+          <button id="againBtn" type="button">Play again</button>
+          <button id="resultMenuBtn" type="button">All stalls</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="ticker" aria-live="polite">Pick a stall to begin the hunt.</footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
